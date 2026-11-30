@@ -357,7 +357,7 @@ theorem C_mul_smul' (x y : C) (ab : M α β) : (x * y) • ab = x • y • ab :
 
 instance : MulAction C (M α β) where
   one_smul x := by
-    induction x using Quotient.inductionOn' with | h x =>
+    induction x using Quotient.inductionOn with | h x =>
     change (1 : C) • Submodule.Quotient.mk x = Submodule.Quotient.mk x
     induction x with
     | tmul a b =>
@@ -408,7 +408,7 @@ open MulOpposite
 instance : SMulCommClass (A ⊗[F] B)ᵐᵒᵖ C (M α β) where
   smul_comm := by
     rintro ⟨x⟩ c m
-    induction m using Quotient.inductionOn' with | h m =>
+    induction m using Quotient.inductionOn with | h m =>
     change op x • c • Submodule.Quotient.mk _ = c • op x • Submodule.Quotient.mk _
     induction x with
     | tmul a' b' =>
@@ -979,8 +979,8 @@ variable [FiniteDimensional F K] [IsGalois F K] [DecidableEq Gal(K/F)]
 --     simpa only [Function.comp_apply, ofMul_eq_zero] using map_one_proof.fromSnd_zero K F
 --   map_add' := by
 --     intro x y
---     induction x using Quotient.inductionOn' with | h x =>
---     induction y using Quotient.inductionOn' with | h y =>
+--     induction x using Quotient.inductionOn with | h x =>
+--     induction y using Quotient.inductionOn with | h y =>
 --     simp only [Function.comp_apply]
 --     rcases x with ⟨x, hx'⟩
 --     have hx := isMulCocycle₂_of_cocycles₂ ⟨x, hx'⟩

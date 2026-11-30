@@ -125,17 +125,17 @@ instance : One (Azumaya.BrauerGroup R) where
 
 instance : Monoid (Azumaya.BrauerGroup R) where
   mul_assoc A B C := by
-    induction A using Quotient.inductionOn' with | h A
-    induction B using Quotient.inductionOn' with | h B
-    induction C using Quotient.inductionOn' with | h C
+    induction A using Quotient.inductionOn with | h A
+    induction B using Quotient.inductionOn with | h B
+    induction C using Quotient.inductionOn with | h C
     apply Quotient.sound
     exact .of_algEquiv R (Algebra.TensorProduct.assoc ..)
   one_mul A := by
-    induction A using Quotient.inductionOn' with | h A
+    induction A using Quotient.inductionOn with | h A
     apply Quotient.sound
     exact .of_algEquiv R (Algebra.TensorProduct.lid _ _)
   mul_one A := by
-    induction A using Quotient.inductionOn' with | h A
+    induction A using Quotient.inductionOn with | h A
     apply Quotient.sound
     exact .of_algEquiv R (Algebra.TensorProduct.rid _ _ _)
 
@@ -147,7 +147,7 @@ instance : Inv (Azumaya.BrauerGroup R) where
 
 instance : Group (Azumaya.BrauerGroup R) where
   inv_mul_cancel A := by
-    induction A using Quotient.inductionOn' with | h A
+    induction A using Quotient.inductionOn with | h A
     apply Quotient.sound
     exact Azumaya.inv_mul R A
 

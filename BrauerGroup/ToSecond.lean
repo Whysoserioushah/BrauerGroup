@@ -533,7 +533,7 @@ variable [FiniteDimensional F K]
 
 lemma mem_relativeBrGroup_iff_nonempty_goodRep {X : BrauerGroup F} :
     X ∈ RelativeBrGroup K F ↔ Nonempty (GoodRep K X) := by
-  induction X using Quotient.inductionOn' with | h X =>
+  induction X using Quotient.inductionOn with | h X =>
   simp only [RelativeBrGroup, MonoidHom.mem_ker, MonoidHom.coe_mk, OneHom.coe_mk,
     Quotient.map'_mk'']
   erw [← split_iff]

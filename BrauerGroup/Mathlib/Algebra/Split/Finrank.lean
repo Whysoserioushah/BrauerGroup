@@ -117,7 +117,7 @@ private lemma degree_le_finrank {D : Type*} [DivisionRing D] [Algebra k D]
   have : Module.Free D (Fin m → L) := Module.Free.of_divisionRing D _
   have : Nonempty (Fin m) := ⟨⟨0, Nat.pos_of_ne_zero hm⟩⟩
   have hV : Module.finrank k (Fin m → L) = m * Module.finrank k L := by
-    simp [Module.finrank_pi_fintype, Finset.sum_const, Fintype.card_fin, smul_eq_mul]
+    simp [Module.finrank_pi_fintype]
   have hkey : degree k D * (degree k D * Module.finrank D (Fin m → L)) =
       degree k D * Module.finrank k L := by
     rw [← mul_assoc, ← pow_two, degree_sq_eq_finrank k D,
