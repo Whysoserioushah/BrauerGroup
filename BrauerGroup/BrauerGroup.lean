@@ -220,39 +220,13 @@ def e3Aux4 :
     (E ⊗[K] A) ⊗[E] (E ⊗[K] Matrix (Fin m) (Fin m) K) →ₐ[E]
       E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K) := by
   refine Algebra.TensorProduct.lift (e3Aux0 A m) (e3Aux1 A m) fun x y ↦ ?_
-  change _ = _
-  simp only [e3Aux0, AlgHom.toRingHom_eq_coe, AlgEquiv.toAlgHom_toRingHom, AlgHom.coe_comp,
-    AlgHom.coe_mk, RingHom.coe_coe, Function.comp_apply, Algebra.TensorProduct.includeLeft_apply,
-    e3Aux1, e3Aux10, RingEquiv.toRingHom_eq_coe, AlgEquiv.coe_toRingEquiv, AlgEquiv.coe_trans,
-    Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom]
   induction x with
-  | add e a he ha =>
-    have := Distrib.leftDistribClass (E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))
-    have := Distrib.rightDistribClass (E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))
-    simp only [TensorProduct.add_tmul, map_add,
-      add_mul (R := E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K)), he, ha,
-      mul_add (R := E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))]
+  | add x₁ x₂ h₁ h₂ => rw [map_add]; exact h₁.add_left h₂
   | tmul e a =>
-  simp only [Algebra.TensorProduct.assoc_tmul]
   induction y with
-  | add x y hx hy =>
-    have := Distrib.leftDistribClass (E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))
-    have := Distrib.rightDistribClass (E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))
-    convert congr($hx + $hy) using 1
-    · rw [← mul_add (R := E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))]
-      congr
-      rw [TensorProduct.add_tmul]
-      exact map_add _ _ _
-    · rw [← add_mul (R := E ⊗[K] (A ⊗[K] Matrix (Fin m) (Fin m) K))]
-      congr
-      rw [TensorProduct.add_tmul]
-      exact map_add _ _ _
+  | add y₁ y₂ h₁ h₂ => rw [map_add]; exact h₁.add_right h₂
   | tmul x y =>
-    simp only [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id,
-      id_eq, Algebra.TensorProduct.tmul_mul_tmul]
-    erw [Algebra.TensorProduct.comm_tmul]
-    rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
-      _root_.mul_one, _root_.one_mul, _root_.mul_one, _root_.one_mul, mul_comm e x]
+    simp [Commute, SemiconjBy, e3Aux0, e3Aux1, e3Aux10, mul_comm e x]
 
 lemma e3Aux5 : Function.Surjective (e3Aux4 (K := K) (E := E) A m) := by
   intro x
@@ -344,19 +318,13 @@ def e6Aux0 : (E ⊗[K] A) ⊗[E] (E ⊗[K] B) →ₐ[E] E ⊗[K] (A ⊗[K] B) :=
           simp [TensorProduct.tmul_smul, Algebra.smul_def (A := E ⊗[K] (A ⊗[K] B))]
       }
     fun e b => show (_ ⊗ₜ _) * (_ ⊗ₜ _) = (_ ⊗ₜ _) * (_ ⊗ₜ _) by simp)
-      fun x y => show _ = _ by
+      fun x y => by
         induction x with
-        | add x x' hx hx' => simp only [map_add, mul_add, hx, hx', add_mul]
+        | add x x' hx hx' => rw [map_add]; exact hx.add_left hx'
         | tmul e a =>
-        simp only [Algebra.TensorProduct.lift_tmul, AlgHom.coe_mk, RingHom.coe_mk]
         induction y with
-        | add y y' hy hy' => simp only [map_add, mul_add, hy, hy', add_mul]
-        | tmul e' b =>
-        simp only [Algebra.TensorProduct.lift_tmul, AlgHom.coe_mk, RingHom.coe_mk]
-        change (_ ⊗ₜ _) * (_ ⊗ₜ _) * ((_ ⊗ₜ _) * (_ ⊗ₜ _))
-          = (_ ⊗ₜ _) * (_ ⊗ₜ _) * ((_ ⊗ₜ _) * (_ ⊗ₜ _))
-        simp only [Algebra.TensorProduct.tmul_mul_tmul, _root_.mul_one, _root_.one_mul]
-        rw [mul_comm]
+        | add y y' hy hy' => rw [map_add]; exact hy.add_right hy'
+        | tmul e' b => simp [Commute, SemiconjBy, mul_comm e e']
 
 set_option backward.isDefEq.respectTransparency false in
 -- e6: equivalence (E ⊗[K] A) ⊗[E] (E ⊗[K] B) ≃ₐ[E] E ⊗[K] (A ⊗[K] B)
@@ -410,8 +378,8 @@ abbrev BaseChange : BrauerGroup K →* BrauerGroup (K := E) where
         (dim_one_iso (K := E) E).symm⟩⟩
   map_mul' := by
     intro x y
-    induction x using Quotient.inductionOn' with | h A
-    induction y using Quotient.inductionOn' with | h B
+    induction x using Quotient.inductionOn with | h A
+    induction y using Quotient.inductionOn with | h B
     simp only [Quotient.map'_mk'']
     erw [Quotient.map'_mk'']
     erw [Quotient.eq'']

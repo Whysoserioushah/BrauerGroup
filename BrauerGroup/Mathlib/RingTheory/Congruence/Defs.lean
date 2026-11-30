@@ -12,7 +12,7 @@ namespace RingCon
 lemma quot_ind (r : RingCon R) {motive : r.Quotient → Prop}
   (basic : ∀ (x : R), motive (r.mk' x)) : ∀ (x : r.Quotient), motive x := by
   intro x
-  induction x using Quotient.inductionOn' with | h x =>
+  induction x using Quotient.inductionOn with | h x =>
   exact basic x
 
 end RingCon

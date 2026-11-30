@@ -159,8 +159,8 @@ abbrev toC2 : Additive (BrauerGroup ℝ) →+ ZMod 2 where
       Decidable.not_not]
     exact IsBrauerEquivalent.refl _
   map_add' A B := by
-    induction A using Quotient.inductionOn' with | h A
-    induction B using Quotient.inductionOn' with | h B
+    induction A using Quotient.inductionOn with | h A
+    induction B using Quotient.inductionOn with | h B
     have hab' : @HAdd.hAdd (Additive (BrauerGroup ℝ)) _
       _ instHAdd (Quotient.mk'' A) (Quotient.mk'' B)=
       (Quotient.mk'' (mul A B) : Additive _) := rfl
@@ -231,7 +231,7 @@ abbrev C2toBrauerOverR : ZMod 2 →+ Additive (BrauerGroup ℝ) where
 
 set_option backward.isDefEq.respectTransparency false in
 lemma toC2.left_inv : Function.LeftInverse C2toBrauerOverR toC2 := fun A ↦ by
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   obtain h1 | h2 := BrauerOverR A
   · change IsBrauerEquivalent A one_in' at h1
     simp only [AddMonoidHom.coe_mk, dite_eq_ite, ZeroHom.coe_mk, Quotient.lift_mk, h1, ↓reduceIte]
