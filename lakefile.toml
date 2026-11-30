@@ -22,6 +22,7 @@ git = "https://github.com/PatrickMassot/checkdecls.git"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
+rev = "4e540a0610e1e665df8a30baca5c422d8e93c6c8"
 
 [[lean_lib]]
 name = "BrauerGroup"
