@@ -2,7 +2,6 @@ module
 
 public import BrauerGroup.Mathlib.Algebra.CrossProduct.Basic
 public import BrauerGroup.Mathlib.RingTheory.Congruence.Basic
-public import BrauerGroup.Mathlib.RingTheory.TwoSidedIdeal.Lattice
 public import Mathlib.Algebra.BrauerGroup.Defs
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
