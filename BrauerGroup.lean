@@ -60,7 +60,6 @@ public import BrauerGroup.Mathlib.RingTheory.Morita.Matrix
 public import BrauerGroup.Mathlib.RingTheory.Morita.SimpleRing
 public import BrauerGroup.Mathlib.RingTheory.NonUnitalSubring.Defs
 public import BrauerGroup.Mathlib.RingTheory.NonUnitalSubsemiring.Basic
-public import BrauerGroup.Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 public import BrauerGroup.Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import BrauerGroup.Mathlib.RingTheory.SimpleRing.Basic
 public import BrauerGroup.Mathlib.RingTheory.SimpleRing.Center
@@ -68,7 +67,6 @@ public import BrauerGroup.Mathlib.RingTheory.SimpleRing.Centralizer
 public import BrauerGroup.Mathlib.RingTheory.SimpleRing.End
 public import BrauerGroup.Mathlib.RingTheory.SimpleRing.TensorProduct
 public import BrauerGroup.Mathlib.RingTheory.SkolemNoether
-public import BrauerGroup.Mathlib.RingTheory.TwoSidedIdeal.Lattice
 public import BrauerGroup.Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import BrauerGroup.Mathlib.RingTheory.TwoSidedIdeal.SpanAsSum
 public import BrauerGroup.Mathlib.Topology.Instances.AddCircle.Rat
